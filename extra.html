@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.I.C - Offical Ads and More</title>
+
+    <link rel="icon" href="offical.png" type="image/png">
+
+    <style>
+        /* Reset & body */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'OCR A', monospace;
+            background-color: rgb(91, 101, 93);
+            position: relative;
+        }
+
+        /* Sticky Navbar */
+        .top {
+            position: sticky;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            height: 80px;
+            font-weight: 700;
+            background-color: #0B1F3F;
+        }
+
+        /* Herobrine logo + text */
+        .herobrine {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px #000000;
+        }
+
+        .herobrine img {
+            height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .herobrine img:hover {
+            filter: brightness(100%);
+            height: 55px;
+        }
+
+        .top ul {
+            display: flex;
+            list-style: none;
+            margin-left: auto;
+            gap: 20px;
+            padding: 0;
+        }
+
+        .top a.nav-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px #000000;
+            transition: all 0.3s ease;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 0.8s forwards;
+        }
+
+        .top a.nav-link:hover {
+            color: #000000;
+            text-shadow: 2px 2px 10px #ffffff;
+            transform: translateY(0) scale(1.1);
+        }
+
+        /* Animation delays for links */
+        .top li:nth-child(1) a.nav-link {
+            animation-delay: 0.2s;
+        }
+
+        .top li:nth-child(2) a.nav-link {
+            animation-delay: 0.4s;
+        }
+
+        .top li:nth-child(3) a.nav-link {
+            animation-delay: 0.6s;
+        }
+
+        .top li:nth-child(4) a.nav-link {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        article.wiki {
+            min-height: calc(100vh - 80px);
+            /* full page minus navbar */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            box-sizing: border-box;
+            background-image: url('https://tse1.mm.bing.net/th/id/OIP.td4TBHN0tw-ibs9A0c3lHQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: rgba(0, 0, 0, 0.5);
+            transform: translateY(10px);
+            opacity: 0;
+            animation: slideUp 1s forwards;
+        }
+
+        article.wiki>p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        article.wiki a {
+            align-self: center;
+            margin-top: 20px;
+            color: white;
+        }
+
+        article.wiki h2 {
+            color: white;
+        }
+
+        article.wiki p {
+            color: white;
+        }
+
+        .ads {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;     
+          gap: 20px;              
+          padding: 40px;
+          min-height: 100vh;
+          overflow-y: auto;
+        }
+
+
+        .ads img {
+            max-width: 80%;
+            height: auto;
+            display: block;
+        }
+
+        .ads h2 {
+            color: white;
+        }
+
+        .ads .dubs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .ads img {
+            max-width: 80%;
+            height: auto;
+            display: block;
+        }  
+
+        .ads .dubs a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .why {
+            background: linear-gradient(to right, rgb(64, 106, 108), rgb(39, 62, 63));
+            display: flex;
+            flex-direction: column;
+            transform: translateY(-50);
+            opacity: 0;
+            animation: slideUp 2s forwards;
+        }
+
+        .why a {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .why h2 {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .why p {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .why h3 {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .theorys {
+            background: linear-gradient(to right, rgb(54, 84, 118), rgb(0, 31, 59));
+            display: flex;
+            flex-direction: column;
+            transform: translateY(-50);
+            opacity: 0;
+            animation: slideUp 1s forwards;
+        }
+
+        .theorys a {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .theorys h2 {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .theorys p {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+        }
+
+        .vao {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top">
+        <a href="index.html" class="herobrine">
+            <img src="offical.png" alt="Herobrine Logo">
+            <span> - H.I.C</span>
+        </a>
+        <ul>
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link">Contact</a></li>
+            <li><a href="extra.html" class="nav-link">Offical Ads and More</a></li>
+        </ul>
+    </nav>
+
+    <article class="herobrine wiki">
+        <div class="title">
+            <h2>ABOUT: HEROBRINE</h2>
+            <p>Article provided by Wikipedia.</p>
+        </div>
+        <p>Herobrine is an urban legend and creepypasta from the sandbox video game Minecraft. He is often depicted as a
+            version of the Minecraft character Steve, but with solid white eyes that lack pupils, and behavior that
+            primarily involves destroying the player's world. The story originated from an anonymous post on 4chan's /v/
+            board in 2010, where the author reported encountering a strange figure in a single-player world, followed by
+            their messages being deleted when they attempted to talk to other players about the sighting. The story was
+            further popularized after livestreamers Copeland and Patimuss created their own versions.</p>
+        <a href="https://en.wikipedia.org/wiki/Herobrine">see the full text at Wikipedia.</a>
+    </article>
+
+    <aside class="ads">
+        <h2>Offical Ads!</h2>
+
+        <img src="Screenshot 2026-01-14 211241.png" alt="img">
+
+        <div class="dubs">
+            <a href="https://scratch.mit.edu/projects/1257729930/">English Ad</a>
+            <a href="https://scratch.mit.edu/projects/1265284798/">French Ad</a>
+            <a href="https://scratch.mit.edu/projects/1265118349/">Russian Ad</a>
+            <a href="https://scratch.mit.edu/projects/1265611442/">Japanese Ad</a>
+            <a href="https://scratch.mit.edu/projects/1265325679/">German Ad</a>
+        </div>
+    </aside>
+
+    <article class="why">
+        <h2>Why you should join the H.I.C!</h2>
+        <p>Joining the Herobrine Investigation Community on Scratch is a unique opportunity for fans of Minecraft and
+            the Herobrine legend to connect, collaborate, and contribute to a fun and mysterious community. First, you
+            get to participate in collaborative projects, helping investigate, document, and create content around
+            Herobrine sightings, theories, and lore. Second, it's a space to learn and improve your Scratch coding and
+            design skills by seeing how other members build interactive projects and share creative ideas. Third, the
+            community is supportive and engaging, giving you a chance to meet like-minded creators, make friends, and be
+            part of a dedicated group that shares your curiosity and passion for uncovering the secrets of Herobrine.
+        </p>
+        <h3>Hopefully, this encouraged you to join the H.I.C!</h3>
+        <nav class="links">
+            <a href="https://scratch.mit.edu/studios/51218455">Our studio</a>
+            <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSc_LdFZ60NfuyRzE4jOaBNJqy9hKlj_Bdwb1zG6KI5e4D8FAQ/viewform?pli=1&pli=1">Join
+                now!</a>
+        </nav>
+    </article>
+
+    <section class="theorys">
+        <h2>Game theorys</h2>
+        <p>See 3 cool theorys about herobrine for evidence!</p>
+        <nav class="vao">
+            <a href="https://scratch.mit.edu/projects/1253158276">Game Theory: What is Herobrine? - By Researcher_Dilan</a>
+            <a href="https://www.youtube.com/watch?v=-KrJEzDZdxI">After 13 Years, the True Story of Herobrine was Just DISCOVERED... - By RetroGamingNow</a>
+            <a href="https://www.youtube.com/watch?v=UHAvoyIptN0">Unsolved Mystery of Herobrine - By Dream</a>
+        </nav>
+    </section>
+
+</body>
+
+</html>
